@@ -24,11 +24,11 @@
 
 ### Add Server
 command:    
-````    
+```json   
 curl -si -H "X-Auth-Token:1:admin" -X POST -d '{"server":{"name":"demo","imageRef":"017bec68-05d4-42e8-834a-b3a64ba7341e","flavorRef":"922faa0a-ae78-499c-a494-bfc6e2c26a00","metadata":{"My Server Name":"Apache1"}, "networks":[{"uuid":"ce31c600-7f4c-45f7-8e3b-1b237e52eaa4"}]}}' -H "Content-type: application/json" http://localhost:9999/v2/1/servers
-````
+```
 response:
-````
+```json
 HTTP/1.1 202 Accepted
 Server: grizzly/2.3.8
 x-compute-request-id: req-2aaea3d0-5526-47ae-ac76-ec2e0db7f881
@@ -48,15 +48,15 @@ Content-Length: 331
     } ]
   }
 }
-````
+```
 
 ### List Servers
 command:    
-````    
+```json
 curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/servers
-````
+```
 response:
-````
+```json
 HTTP/1.1 200 OK
 Server: grizzly/2.3.8
 x-compute-request-id: req-56af7e16-e7a7-4670-82cd-8e3b9569d72c
@@ -87,15 +87,15 @@ Content-Length: 709
     } ]
   } ]
 }
-````
+```
 
 ### Get Server
 command:    
-````    
+```json
 curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64
-````
+```
 response:
-````
+```json
 HTTP/1.1 200 OK
 Server: grizzly/2.3.8
 x-compute-request-id: req-2a5e4230-485b-4eca-b660-97873e0b523c
@@ -156,15 +156,15 @@ Content-Length: 1560
     "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
   }
 }
-````
+```
 
 ### Update Server
 command:    
-````    
+```json    
 curl -si -H "X-Auth-Token:1:admin" -X PUT -d '{"server":{"name":"demo2","flavorRef":"1664db0d-c5e1-4480-be72-6b24d5280f3e","metadata":{"My Server Name":"demo"}}}' -H "Conten-type: application/json" http://localhost:9999/v2/1/servers/aeb5c8ed-3398-4349-9f7a-a7fd02f4d868
-````
+```
 response:
-````
+```json
 HTTP/1.1 501 Not Implemented
 Server: grizzly/2.3.8
 x-compute-request-id: req-e9d09f11-300a-44ab-b02d-5bab82a20d7a
@@ -174,30 +174,30 @@ Connection: close
 Content-Length: 43
 
 update instance command not implemented yet
-````
+```
 
 ### Remove Server
 command:    
-````    
+```json    
 curl -si -H "X-Auth-Token:1:admin" -X DELETE -H "Content-type: application/json" http://localhost:9999/v2/1/servers/aeb5c8ed-3398-4349-9f7a-a7fd02f4d868
-````
+```
 response:
-````
+```json
 HTTP/1.1 204 No Content
 Server: grizzly/2.3.8
 x-compute-request-id: req-5d78e44d-4599-46a1-9f8e-423457300f09
 Date: Mon, 15 Feb 2016 03:43:38 GMT
-````
+```
 
 ## Flavors
 
 ### List Flavors
 command:    
-````    
+```json    
 curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/flavors
-````
+```
 response:
-````
+```json
 HTTP/1.1 200 OK
 Server: grizzly/2.3.8
 x-compute-request-id: req-36868b63-9022-4a99-af9f-8d48ab3675af
@@ -228,15 +228,15 @@ Content-Length: 701
     } ]
   } ]
 }
-````
+```
 
 ### Get Flavor
 command:    
-````    
+```json    
 curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/flavors/1664db0d-c5e1-4480-be72-6b24d5280f3e
-````
+```
 response:
-````
+```json
 HTTP/1.1 200 OK
 Server: grizzly/2.3.8
 x-compute-request-id: req-57d7d52b-c8d2-4011-9fa0-0f37cbbe664a
@@ -260,17 +260,17 @@ Content-Length: 407
     } ]
   }
 }
-````
+```
 
 ## Images
 
 ### List Images
 command:    
-````    
+```json     
 curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/images
-````
+```
 response:
-````
+```json
 HTTP/1.1 200 OK
 Server: grizzly/2.3.8
 x-compute-request-id: req-8b0bb833-f4b5-4325-a566-1aad4bb694f0
@@ -291,15 +291,15 @@ Content-Length: 371
     } ]
   } ]
 }
-````
+```
 
 ### Get Image
 command:    
-````    
+```json    
 curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/images/017bec68-05d4-42e8-834a-b3a64ba7341e
-````
+```
 response:
-````
+```json
 HTTP/1.1 200 OK
 Server: grizzly/2.3.8
 x-compute-request-id: req-5bf5262e-ba2f-4198-8894-e1d2d0b21d10
@@ -347,4 +347,4 @@ Content-Length: 1338
     } ]
   }
 }
-````
+```

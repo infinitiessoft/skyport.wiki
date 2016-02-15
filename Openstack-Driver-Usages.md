@@ -13,6 +13,7 @@
         - [Stop Server](#stop-server)
         - [Hard Reboot Server](#hard-reboot-server)
         - [Resize Server(not testing yet)](#resize-server)
+        - [Create Image](#create-image)
     - [Flavors](#flavors)
         - [List Flavors](#list-flavors)
         - [Get Flavors](#get-flavors)

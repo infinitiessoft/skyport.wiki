@@ -16,10 +16,11 @@
         - [Create Image](#create-image)
     - [Flavors](#flavors)
         - [List Flavors](#list-flavors)
-        - [Get Flavors](#get-flavors)
+        - [Get Flavor](#get-flavor)
     - [Images](#images)
         - [List Images](#list-images)
-        - [Get Images](#get-images)
+        - [Get Image](#get-image)
+        - [Remove Image](#remove-image)
 
 # Environment
 
@@ -425,4 +426,17 @@ Content-Length: 1338
     } ]
   }
 }
+```
+
+### Remove Image
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X DELETE -H "Content-type: application/json" http://localhost:9999/v2/1/images/940d789c-f65b-48b3-959c-c02aa6135b8c
+```
+response:
+```json
+HTTP/1.1 204 No Content
+Server: grizzly/2.3.8
+x-compute-request-id: req-03e46422-548a-4845-b019-b07a0225db50
+Date: Mon, 15 Feb 2016 09:34:32 GMT
 ```

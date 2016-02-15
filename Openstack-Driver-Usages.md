@@ -1,0 +1,350 @@
+#Table of contents
+
+- [Environment](#environment)
+- [Usages](#usages)
+    - [Servers](#servers)
+        - [Add Server](#add-server)
+        - [List Servers](#list-servers)
+        - [Get Server](#get-server)
+        - [Update Server(not implemented yet)](#update-server)
+        - [Remove Server](#remove-server)
+    - [Flavors](#flavors)
+        - [List Flavors](#list-flavors)
+        - [Get Flavors](#get-flavors)
+    - [Images](#images)
+        - [List Images](#list-images)
+        - [Get Images](#get-images)
+
+# Environment
+
+* Suse cloud
+
+# Usages
+## Servers
+
+### Add Server
+command:    
+````    
+curl -si -H "X-Auth-Token:1:admin" -X POST -d '{"server":{"name":"demo","imageRef":"017bec68-05d4-42e8-834a-b3a64ba7341e","flavorRef":"922faa0a-ae78-499c-a494-bfc6e2c26a00","metadata":{"My Server Name":"Apache1"}, "networks":[{"uuid":"ce31c600-7f4c-45f7-8e3b-1b237e52eaa4"}]}}' -H "Content-type: application/json" http://localhost:9999/v2/1/servers
+````
+response:
+````
+HTTP/1.1 202 Accepted
+Server: grizzly/2.3.8
+x-compute-request-id: req-2aaea3d0-5526-47ae-ac76-ec2e0db7f881
+Content-Type: application/json
+Date: Mon, 15 Feb 2016 03:12:45 GMT
+Content-Length: 331
+
+{
+  "server" : {
+    "id" : "aeb5c8ed-3398-4349-9f7a-a7fd02f4d868",
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/1/servers/aeb5c8ed-3398-4349-9f7a-a7fd02f4d868"
+    }, {
+      "rel" : "bookmark",
+      "href" : "http://localhost:9999/1/servers/aeb5c8ed-3398-4349-9f7a-a7fd02f4d868"
+    } ]
+  }
+}
+````
+
+### List Servers
+command:    
+````    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/servers
+````
+response:
+````
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-56af7e16-e7a7-4670-82cd-8e3b9569d72c
+Content-Type: application/json
+Date: Mon, 15 Feb 2016 02:44:05 GMT
+Content-Length: 709
+
+{
+  "servers" : [ {
+    "id" : "94ca9931-8517-4eb7-9ce2-5ad777ec9d64",
+    "name" : "cfcutirmwqy",
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64"
+    }, {
+      "rel" : "bookmark",
+      "href" : "http://localhost:9999/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64"
+    } ]
+  }, {
+    "id" : "f2f5ca29-6c6d-4241-ab05-cc631da2486e",
+    "name" : "3TLTCrryMQiM",
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/1/servers/f2f5ca29-6c6d-4241-ab05-cc631da2486e"
+    }, {
+      "rel" : "bookmark",
+      "href" : "http://localhost:9999/1/servers/f2f5ca29-6c6d-4241-ab05-cc631da2486e"
+    } ]
+  } ]
+}
+````
+
+### Get Server
+command:    
+````    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64
+````
+response:
+````
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-2a5e4230-485b-4eca-b660-97873e0b523c
+Content-Type: application/json
+Date: Mon, 15 Feb 2016 02:49:33 GMT
+Content-Length: 1560
+
+{
+  "server" : {
+    "id" : "94ca9931-8517-4eb7-9ce2-5ad777ec9d64",
+    "name" : "cfcutirmwqy",
+    "addresses" : {
+      "addresses" : {
+        "private" : [ {
+          "version" : 4,
+          "addr" : "192.168.126.172"
+        }, {
+          "version" : 4,
+          "addr" : "192.168.123.66"
+        } ]
+      }
+    },
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64"
+    }, {
+      "rel" : "bookmark",
+      "href" : "http://localhost:9999/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64"
+    } ],
+    "image" : {
+      "id" : "b1222a92-3bb1-4065-a9ca-cd11caef568f",
+      "links" : [ {
+        "rel" : "bookmark",
+        "href" : "http://localhost:9999/1/images/b1222a92-3bb1-4065-a9ca-cd11caef568f"
+      } ]
+    },
+    "flavor" : {
+      "id" : "1664db0d-c5e1-4480-be72-6b24d5280f3e",
+      "links" : [ {
+        "rel" : "bookmark",
+        "href" : "http://localhost:9999/1/flavors/1664db0d-c5e1-4480-be72-6b24d5280f3e"
+      } ]
+    },
+    "accessIPv4" : "192.168.126.172",
+    "accessIPv6" : "",
+    "status" : "ACTIVE",
+    "progress" : 0,
+    "fault" : null,
+    "hostId" : "",
+    "updated" : "2016-02-15T10:49:33Z",
+    "created" : "2016-01-22T08:49:01Z",
+    "metadata" : {
+      "host" : "9df08b69043efd9f65a52b7302a4a640e4187700bc9aeb056df76f5d",
+      "description" : "{CloudFusion:3TM-tS-FtMyv3XC8jjVW4-} {uuid:680301a9-1df3-4234-a1fa-9bfe39f485c0}"
+    },
+    "uuid" : null,
+    "adminPass" : null,
+    "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+  }
+}
+````
+
+### Update Server
+command:    
+````    
+curl -si -H "X-Auth-Token:1:admin" -X PUT -d '{"server":{"name":"demo2","flavorRef":"1664db0d-c5e1-4480-be72-6b24d5280f3e","metadata":{"My Server Name":"demo"}}}' -H "Conten-type: application/json" http://localhost:9999/v2/1/servers/aeb5c8ed-3398-4349-9f7a-a7fd02f4d868
+````
+response:
+````
+HTTP/1.1 501 Not Implemented
+Server: grizzly/2.3.8
+x-compute-request-id: req-e9d09f11-300a-44ab-b02d-5bab82a20d7a
+Content-Type: application/json
+Date: Mon, 15 Feb 2016 03:30:48 GMT
+Connection: close
+Content-Length: 43
+
+update instance command not implemented yet
+````
+
+### Remove Server
+command:    
+````    
+curl -si -H "X-Auth-Token:1:admin" -X DELETE -H "Content-type: application/json" http://localhost:9999/v2/1/servers/aeb5c8ed-3398-4349-9f7a-a7fd02f4d868
+````
+response:
+````
+HTTP/1.1 204 No Content
+Server: grizzly/2.3.8
+x-compute-request-id: req-5d78e44d-4599-46a1-9f8e-423457300f09
+Date: Mon, 15 Feb 2016 03:43:38 GMT
+````
+
+## Flavors
+
+### List Flavors
+command:    
+````    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/flavors
+````
+response:
+````
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-36868b63-9022-4a99-af9f-8d48ab3675af
+Content-Type: application/json
+Date: Mon, 15 Feb 2016 03:48:49 GMT
+Content-Length: 701
+
+{
+  "flavors" : [ {
+    "id" : "1664db0d-c5e1-4480-be72-6b24d5280f3e",
+    "name" : "m1.small",
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/1/flavors/1664db0d-c5e1-4480-be72-6b24d5280f3e"
+    }, {
+      "rel" : "bookmark",
+      "href" : "http://localhost:9999/1/flavors/1664db0d-c5e1-4480-be72-6b24d5280f3e"
+    } ]
+  }, {
+    "id" : "922faa0a-ae78-499c-a494-bfc6e2c26a00",
+    "name" : "m1.tiny",
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/1/flavors/922faa0a-ae78-499c-a494-bfc6e2c26a00"
+    }, {
+      "rel" : "bookmark",
+      "href" : "http://localhost:9999/1/flavors/922faa0a-ae78-499c-a494-bfc6e2c26a00"
+    } ]
+  } ]
+}
+````
+
+### Get Flavor
+command:    
+````    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/flavors/1664db0d-c5e1-4480-be72-6b24d5280f3e
+````
+response:
+````
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-57d7d52b-c8d2-4011-9fa0-0f37cbbe664a
+Content-Type: application/json
+Date: Mon, 15 Feb 2016 03:52:08 GMT
+Content-Length: 407
+
+{
+  "flavor" : {
+    "id" : "1664db0d-c5e1-4480-be72-6b24d5280f3e",
+    "name" : "m1.small",
+    "ram" : 1024,
+    "disk" : 0,
+    "vcpus" : 1,
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/1/flavors/1664db0d-c5e1-4480-be72-6b24d5280f3e"
+    }, {
+      "rel" : "bookmark",
+      "href" : "http://localhost:9999/1/flavors/1664db0d-c5e1-4480-be72-6b24d5280f3e"
+    } ]
+  }
+}
+````
+
+## Images
+
+### List Images
+command:    
+````    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/images
+````
+response:
+````
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-8b0bb833-f4b5-4325-a566-1aad4bb694f0
+Content-Type: application/json
+Date: Mon, 15 Feb 2016 03:57:07 GMT
+Content-Length: 371
+
+{
+  "images" : [ {
+    "id" : "017bec68-05d4-42e8-834a-b3a64ba7341e",
+    "name" : "cirros-snapshot-jcnet",
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/1/images/017bec68-05d4-42e8-834a-b3a64ba7341e"
+    }, {
+      "rel" : "bookmark",
+      "href" : "http://localhost:9999/1/images/017bec68-05d4-42e8-834a-b3a64ba7341e"
+    } ]
+  } ]
+}
+````
+
+### Get Image
+command:    
+````    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/images/017bec68-05d4-42e8-834a-b3a64ba7341e
+````
+response:
+````
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-5bf5262e-ba2f-4198-8894-e1d2d0b21d10
+Content-Type: application/json
+Date: Mon, 15 Feb 2016 03:59:02 GMT
+Content-Length: 1338
+
+{
+  "image" : {
+    "id" : "017bec68-05d4-42e8-834a-b3a64ba7341e",
+    "status" : "ACTIVE",
+    "name" : "cirros-snapshot-jcnet",
+    "progress" : null,
+    "minRam" : 0,
+    "minDisk" : 0,
+    "created" : "2015-07-13T09:41:53Z",
+    "updated" : null,
+    "metadata" : {
+      "instance_type_vcpus" : "1",
+      "instance_type_flavorid" : "922faa0a-ae78-499c-a494-bfc6e2c26a00",
+      "network_allocated" : "True",
+      "instance_type_root_gb" : "0",
+      "instance_type_memory_mb" : "512",
+      "minDisk" : "0",
+      "instance_type_swap" : "1",
+      "instance_type_id" : "6",
+      "base_image_ref" : "b1222a92-3bb1-4065-a9ca-cd11caef568f",
+      "instance_type_ephemeral_gb" : "0",
+      "image_location" : "snapshot",
+      "image_type" : "snapshot",
+      "image_state" : "available",
+      "owner_id" : "7fb44a8ffc6e419497d94b8b2c13fee5",
+      "user_id" : "7e84a35aed5c41a491c0aee8b7c7a9be",
+      "instance_type_name" : "m1.tiny",
+      "instance_uuid" : "30d563ce-f7a7-476a-b7e9-9baa1b2a4453",
+      "instance_type_rxtx_factor" : "1.0"
+    },
+    "server" : null,
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/1/images/017bec68-05d4-42e8-834a-b3a64ba7341e"
+    }, {
+      "rel" : "bookmark",
+      "href" : "http://localhost:9999/1/images/017bec68-05d4-42e8-834a-b3a64ba7341e"
+    } ]
+  }
+}
+````

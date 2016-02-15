@@ -8,6 +8,11 @@
         - [Get Server](#get-server)
         - [Update Server(not implemented yet)](#update-server)
         - [Remove Server](#remove-server)
+    - [Servers Action](#servers-action)
+        - [Start Server](#start-server)
+        - [Stop Server](#stop-server)
+        - [Hard Reboot Server](#hard-reboot-server)
+        - [Resize Server(not testing yet)](#resize-server)
     - [Flavors](#flavors)
         - [List Flavors](#list-flavors)
         - [Get Flavors](#get-flavors)
@@ -187,6 +192,78 @@ HTTP/1.1 204 No Content
 Server: grizzly/2.3.8
 x-compute-request-id: req-5d78e44d-4599-46a1-9f8e-423457300f09
 Date: Mon, 15 Feb 2016 03:43:38 GMT
+```
+
+## Servers
+
+### Start Server
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X POST -d '{"os-start":null}' -H "Content-type: application/json" http://localhost:9999/v2/1/servers/f2f5ca29-6c6d-4241-ab05-cc631da2486e/action
+```
+response:
+```json
+HTTP/1.1 202 Accepted
+Server: grizzly/2.3.8
+x-compute-request-id: req-a13a2154-583d-4482-9674-535c82572887
+Date: Mon, 15 Feb 2016 08:51:55 GMT
+Content-Length: 0
+```
+
+### Stop Server
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X POST -d '{"os-stop":null}' -H "Content-type: application/json" http://localhost:9999/v2/1/servers/f2f5ca29-6c6d-4241-ab05-cc631da2486e/action
+```
+response:
+```json
+HTTP/1.1 202 Accepted
+Server: grizzly/2.3.8
+x-compute-request-id: req-a13a2154-583d-4482-9674-535c82572887
+Date: Mon, 15 Feb 2016 08:51:55 GMT
+Content-Length: 0
+```
+
+### Hard Reboot Server
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X POST -d '{"reboot":{"type":"HARD"}}' -H "Content-type: application/json" http://localhost:9999/v2/1/servers/f2f5ca29-6c6d-4241-ab05-cc631da2486e/action
+```
+response:
+```json
+HTTP/1.1 202 Accepted
+Server: grizzly/2.3.8
+x-compute-request-id: req-a912df81-ad48-4acd-9363-d228a7b0bced
+Date: Mon, 15 Feb 2016 09:04:25 GMT
+Content-Length: 0
+```
+
+### Resize Server
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X POST -d '{"reboot":{"type":"HARD"}}' -H "Content-type: application/json" http://localhost:9999/v2/1/servers/f2f5ca29-6c6d-4241-ab05-cc631da2486e/action
+```
+response:
+```json
+HTTP/1.1 202 Accepted
+Server: grizzly/2.3.8
+x-compute-request-id: req-a912df81-ad48-4acd-9363-d228a7b0bced
+Date: Mon, 15 Feb 2016 09:04:25 GMT
+Content-Length: 0
+```
+
+### Create Image
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X POST -d '{"createImage":{"name":"foo-image","metadata":{"meta_var":"meta_val"}}}' -H "Content-type: application/json" http://localhost:9999/v2/1/servers/f2f5ca29-6c6d-4241-ab05-cc631da2486e/action
+```
+response:
+```json
+HTTP/1.1 202 Accepted
+Server: grizzly/2.3.8
+x-compute-request-id: req-cde9a60b-edcb-40e0-9d32-f83d898c5987
+Date: Mon, 15 Feb 2016 09:17:25 GMT
+Content-Length: 0
 ```
 
 ## Flavors

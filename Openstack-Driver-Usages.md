@@ -14,6 +14,16 @@
         - [Hard Reboot Server](#hard-reboot-server)
         - [Resize Server(not testing yet)](#resize-server)
         - [Create Image](#create-image)
+    - [Servers Ips](#servers-ips)
+        - [List Server Ips](#list-server-ips)
+        - [Get Server Ips](#get-server-ips)
+    - [Servers Metadata](#servers-metadata)
+        - [List Server Metadata](#list-server-metadata)
+        - [Get Server Metadata](#get-server-metadata)
+        - [Create Server Metadata Items](#create-server-metadata-items)
+        - [Update Server Metadata Items](#update-server-metadata-items)
+        - [Create Server Metadata Item](#create-server-metadata-item)
+        - [Remove Server Metadata Item](#remove-server-metadata-item)
     - [Flavors](#flavors)
         - [List Flavors](#list-flavors)
         - [Get Flavor](#get-flavor)
@@ -266,6 +276,172 @@ Server: grizzly/2.3.8
 x-compute-request-id: req-cde9a60b-edcb-40e0-9d32-f83d898c5987
 Date: Mon, 15 Feb 2016 09:17:25 GMT
 Content-Length: 0
+```
+
+## Server Ips
+
+### List Server Ips
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/ips
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-3d3bde12-8d96-4b2e-9e33-479fe1165de2
+Content-Type: application/json
+Date: Thu, 18 Feb 2016 09:15:27 GMT
+Content-Length: 169
+
+{
+  "addresses" : {
+    "private" : [ {
+      "version" : 4,
+      "addr" : "192.168.123.66"
+    }, {
+      "version" : 4,
+      "addr" : "192.168.126.172"
+    } ]
+  }
+}
+```
+
+### Get Server Ips
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/ips/private
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-6249d5c3-961f-44c9-acc1-3cea9654028c
+Content-Type: application/json
+Date: Thu, 18 Feb 2016 09:23:09 GMT
+Content-Length: 133
+
+{
+  "private" : [ {
+    "version" : 4,
+    "addr" : "192.168.126.172"
+  }, {
+    "version" : 4,
+    "addr" : "192.168.123.66"
+  } ]
+}
+```
+
+## Server Metadata
+
+### List Server Metadata
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/metadata
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-ba0840be-9f39-4092-bfc6-9582f2725a30
+Content-Type: application/json
+Date: Thu, 18 Feb 2016 09:45:09 GMT
+Content-Length: 200
+
+{
+  "metadata" : {
+    "host" : "9df08b69043efd9f65a52b7302a4a640e4187700bc9aeb056df76f5d",
+    "description" : "{CloudFusion:3TM-tS-FtMyv3XC8jjVW4-} {uuid:680301a9-1df3-4234-a1fa-9bfe39f485c0}"
+  }
+}
+```
+
+### Get Server Metadata
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/metadata/host
+```
+response:
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 39
+X-Compute-Request-Id: req-1ede01b1-fc31-460e-9b5f-e7e1e97ed008
+Date: Thu, 18 Feb 2016 09:42:46 GMT
+
+{"meta": {"My Server Name": "Apache1"}}
+```
+
+### Create Server Metadata Items
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -XPUT -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/metadata/ -d '{"metadata":{"foo":"FOO VALUE"}}'
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-01019835-acd7-45de-aa78-4347c20ede97
+Content-Type: application/json
+Date: Thu, 18 Feb 2016 10:02:44 GMT
+Content-Length: 48
+
+{
+  "metadata" : {
+    "foo" : "FOO VALUE"
+  }
+}
+```
+
+### Update Server Metadata Items
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X POST -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/metadata/ -d '{"metadata":{"foo":"FOO VALUE2"}}'
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-7cab450e-8180-4329-88d9-a3e4a92e6770
+Content-Type: application/json
+Date: Thu, 18 Feb 2016 10:08:09 GMT
+Content-Length: 122
+
+{
+  "metadata" : {
+    "host" : "9df08b69043efd9f65a52b7302a4a640e4187700bc9aeb056df76f5d",
+    "foo" : "FOO VALUE2"
+  }
+}
+```
+
+### Create Server Metadata Item
+command:    
+```json    
+curl -si -H"X-Auth-Token:$TOKEN" -X PUT -H "Content-type: application/json" http://192.168.0.96:8774/v2/0d284d59ec704b1690d70c773c4e16bc/servers/1979d9a1-aa54-4a5e-bd7a83b7d3/metadata/foo2 -d '{"meta":{"foo2":"FOO VALUE2"}}'
+```
+response:
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 32
+X-Compute-Request-Id: req-04cde09f-7ae7-4a5f-a2b2-c596eaefc238
+Date: Thu, 18 Feb 2016 10:05:08 GMT
+
+{"meta": {"foo2": "FOO VALUE2"}}
+```
+
+### Remove Server Metadata Item
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X DELETE -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/metadata/foo
+```
+response:
+```json
+HTTP/1.1 204 No Content
+Server: grizzly/2.3.8
+x-compute-request-id: req-6dc526a5-495e-4602-a23c-90be95bb0b8e
+Date: Thu, 18 Feb 2016 10:15:58 GMT
 ```
 
 ## Flavors

@@ -15,7 +15,7 @@
         - [Hard Reboot Server](#hard-reboot-server)
         - [Resize Server(not testing yet)](#resize-server)
         - [Create Image](#create-image)
-    - [Servers Ips](#servers-ips)
+    - [Server Ips](#server-ips)
         - [List Server Ips](#list-server-ips)
         - [Get Server Ips](#get-server-ips)
     - [Server Metadata](#server-metadata)
@@ -913,7 +913,7 @@ Content-Length: 122
 }
 ```
 
-### Create Server Metadata Item
+### Create Image Metadata Item
 command:    
 ```json    
 curl -si -H"X-Auth-Token:1:admin" -X PUT -H "Content-type: application/json" http://localhost:9999/v2/1/images/017bec68-05d4-42e8-834a-b3a64ba7341e/metadata/foo2 -d '{"meta":{"foo2":"FOO VALUE"}}'

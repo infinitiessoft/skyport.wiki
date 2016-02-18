@@ -5,6 +5,7 @@
     - [Servers](#servers)
         - [Add Server](#add-server)
         - [List Servers](#list-servers)
+        - [List Servers Detail](#list-servers-detail)
         - [Get Server](#get-server)
         - [Update Server(not implemented yet)](#update-server)
         - [Remove Server](#remove-server)
@@ -17,7 +18,7 @@
     - [Servers Ips](#servers-ips)
         - [List Server Ips](#list-server-ips)
         - [Get Server Ips](#get-server-ips)
-    - [Servers Metadata](#servers-metadata)
+    - [Server Metadata](#server-metadata)
         - [List Server Metadata](#list-server-metadata)
         - [Get Server Metadata](#get-server-metadata)
         - [Create Server Metadata Items](#create-server-metadata-items)
@@ -29,8 +30,16 @@
         - [Get Flavor](#get-flavor)
     - [Images](#images)
         - [List Images](#list-images)
+        - [List Images Detail](#list-images-detail)
         - [Get Image](#get-image)
         - [Remove Image](#remove-image)
+    - [Image Metadata](#image-metadata)
+        - [List Image Metadata](#list-image-metadata)
+        - [Get Image Metadata](#get-image-metadata)
+        - [Create Image Metadata Items](#create-image-metadata-items)
+        - [Update Image Metadata Items](#update-image-metadata-items)
+        - [Create Image Metadata Item](#create-image-metadata-item)
+        - [Remove Image Metadata Item](#remove-image-metadata-item)
 
 # Environment
 
@@ -102,6 +111,126 @@ Content-Length: 709
       "rel" : "bookmark",
       "href" : "http://localhost:9999/1/servers/f2f5ca29-6c6d-4241-ab05-cc631da2486e"
     } ]
+  } ]
+}
+```
+
+### List Servers Detail
+command:    
+```json
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/servers/detail
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-dc641111-f9a7-4b30-bfbd-bfe70ccb5633
+Content-Type: application/json
+Date: Thu, 18 Feb 2016 10:30:04 GMT
+Content-Length: 3051
+
+{
+  "servers" : [ {
+    "id" : "94ca9931-8517-4eb7-9ce2-5ad777ec9d64",
+    "name" : "cfcutirmwqy",
+    "addresses" : {
+      "addresses" : {
+        "floating" : [ {
+          "version" : 4,
+          "addr" : "192.168.126.172"
+        } ],
+        "fixed" : [ {
+          "version" : 4,
+          "addr" : "192.168.123.66"
+        } ]
+      }
+    },
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64"
+    }, {
+      "rel" : "bookmark",
+      "href" : "http://localhost:9999/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64"
+    } ],
+    "image" : {
+      "id" : "b1222a92-3bb1-4065-a9ca-cd11caef568f",
+      "links" : [ {
+        "rel" : "bookmark",
+        "href" : "http://localhost:9999/1/images/b1222a92-3bb1-4065-a9ca-cd11caef568f"
+      } ]
+    },
+    "flavor" : {
+      "id" : "1664db0d-c5e1-4480-be72-6b24d5280f3e",
+      "links" : [ {
+        "rel" : "bookmark",
+        "href" : "http://localhost:9999/1/flavors/1664db0d-c5e1-4480-be72-6b24d5280f3e"
+      } ]
+    },
+    "accessIPv4" : "192.168.126.172",
+    "accessIPv6" : "",
+    "status" : "ACTIVE",
+    "progress" : 0,
+    "fault" : null,
+    "hostId" : "",
+    "updated" : "2016-02-18T18:30:04Z",
+    "created" : "2016-01-22T08:49:01Z",
+    "metadata" : {
+      "host" : "9df08b69043efd9f65a52b7302a4a640e4187700bc9aeb056df76f5d"
+    },
+    "uuid" : null,
+    "adminPass" : null,
+    "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+  }, {
+    "id" : "f2f5ca29-6c6d-4241-ab05-cc631da2486e",
+    "name" : "3TLTCrryMQiM",
+    "addresses" : {
+      "addresses" : {
+        "floating" : [ {
+          "version" : 4,
+          "addr" : "192.168.126.170"
+        } ],
+        "fixed" : [ {
+          "version" : 4,
+          "addr" : "192.168.123.64"
+        } ]
+      }
+    },
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/1/servers/f2f5ca29-6c6d-4241-ab05-cc631da2486e"
+    }, {
+      "rel" : "bookmark",
+      "href" : "http://localhost:9999/1/servers/f2f5ca29-6c6d-4241-ab05-cc631da2486e"
+    } ],
+    "image" : {
+      "id" : "b1222a92-3bb1-4065-a9ca-cd11caef568f",
+      "links" : [ {
+        "rel" : "bookmark",
+        "href" : "http://localhost:9999/1/images/b1222a92-3bb1-4065-a9ca-cd11caef568f"
+      } ]
+    },
+    "flavor" : {
+      "id" : "922faa0a-ae78-499c-a494-bfc6e2c26a00",
+      "links" : [ {
+        "rel" : "bookmark",
+        "href" : "http://localhost:9999/1/flavors/922faa0a-ae78-499c-a494-bfc6e2c26a00"
+      } ]
+    },
+    "accessIPv4" : "192.168.126.170",
+    "accessIPv6" : "",
+    "status" : "ACTIVE",
+    "progress" : 0,
+    "fault" : null,
+    "hostId" : "",
+    "updated" : "2016-02-18T18:30:04Z",
+    "created" : "2015-12-09T05:37:39Z",
+    "metadata" : {
+      "host" : "9df08b69043efd9f65a52b7302a4a640e4187700bc9aeb056df76f5d",
+      "description" : "{CloudFusion:3TLTCrryMQiMxvrXfEwXs-} {uuid:af470814-4e4f-43f7-ab72-686b5a9893eb}"
+    },
+    "uuid" : null,
+    "adminPass" : null,
+    "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
   } ]
 }
 ```
@@ -364,18 +493,23 @@ curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" htt
 response:
 ```json
 HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-02c1966f-cf38-4bd1-bf1e-f6e6ddebe7d2
 Content-Type: application/json
-Content-Length: 39
-X-Compute-Request-Id: req-1ede01b1-fc31-460e-9b5f-e7e1e97ed008
-Date: Thu, 18 Feb 2016 09:42:46 GMT
+Date: Thu, 18 Feb 2016 11:05:56 GMT
+Content-Length: 92
 
-{"meta": {"My Server Name": "Apache1"}}
+{
+  "meta" : {
+    "host" : "9df08b69043efd9f65a52b7302a4a640e4187700bc9aeb056df76f5d"
+  }
+}
 ```
 
 ### Create Server Metadata Items
 command:    
 ```json    
-curl -si -H"X-Auth-Token:1:admin" -XPUT -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/metadata/ -d '{"metadata":{"foo":"FOO VALUE"}}'
+curl -si -H"X-Auth-Token:1:admin" -X PUT -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/metadata/ -d '{"metadata":{"foo":"FOO VALUE"}}'
 ```
 response:
 ```json
@@ -548,6 +682,64 @@ Content-Length: 371
 }
 ```
 
+### List Images Detail
+command:    
+```json     
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/images/detail
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-f2dbf95e-7e62-4d27-8f75-f7eddc3881b4
+Content-Type: application/json
+Date: Thu, 18 Feb 2016 10:28:10 GMT
+Content-Length: 1400
+
+{
+  "images" : [ {
+    "id" : "017bec68-05d4-42e8-834a-b3a64ba7341e",
+    "status" : "ACTIVE",
+    "name" : "cirros-snapshot-jcnet",
+    "progress" : null,
+    "minRam" : 0,
+    "minDisk" : 0,
+    "created" : "2015-07-13T09:41:53Z",
+    "updated" : null,
+    "metadata" : {
+      "instance_type_vcpus" : "1",
+      "instance_type_flavorid" : "922faa0a-ae78-499c-a494-bfc6e2c26a00",
+      "network_allocated" : "True",
+      "instance_type_root_gb" : "0",
+      "instance_type_memory_mb" : "512",
+      "minDisk" : "0",
+      "instance_type_swap" : "1",
+      "instance_type_id" : "6",
+      "base_image_ref" : "b1222a92-3bb1-4065-a9ca-cd11caef568f",
+      "instance_type_ephemeral_gb" : "0",
+      "ramdisk_id" : "null",
+      "image_location" : "snapshot",
+      "image_state" : "available",
+      "image_type" : "snapshot",
+      "kernel_id" : "null",
+      "owner_id" : "7fb44a8ffc6e419497d94b8b2c13fee5",
+      "user_id" : "7e84a35aed5c41a491c0aee8b7c7a9be",
+      "instance_type_name" : "m1.tiny",
+      "instance_uuid" : "30d563ce-f7a7-476a-b7e9-9baa1b2a4453",
+      "instance_type_rxtx_factor" : "1.0"
+    },
+    "server" : null,
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/1/images/017bec68-05d4-42e8-834a-b3a64ba7341e"
+    }, {
+      "rel" : "bookmark",
+      "href" : "http://localhost:9999/1/images/017bec68-05d4-42e8-834a-b3a64ba7341e"
+    } ]
+  } ]
+}
+```
+
 ### Get Image
 command:    
 ```json    
@@ -615,4 +807,142 @@ HTTP/1.1 204 No Content
 Server: grizzly/2.3.8
 x-compute-request-id: req-03e46422-548a-4845-b019-b07a0225db50
 Date: Mon, 15 Feb 2016 09:34:32 GMT
+```
+
+## Image Metadata
+
+### List Image Metadata
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/images/017bec68-05d4-42e8-834a-b3a64ba7341e/metadata
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-8375293c-eb75-4192-b819-4d0bf539fef2
+Content-Type: application/json
+Date: Thu, 18 Feb 2016 10:35:17 GMT
+Content-Length: 766
+
+{
+  "metadata" : {
+    "instance_type_vcpus" : "1",
+    "instance_type_flavorid" : "922faa0a-ae78-499c-a494-bfc6e2c26a00",
+    "network_allocated" : "True",
+    "instance_type_root_gb" : "0",
+    "instance_type_memory_mb" : "512",
+    "minDisk" : "0",
+    "instance_type_swap" : "1",
+    "instance_type_id" : "6",
+    "base_image_ref" : "b1222a92-3bb1-4065-a9ca-cd11caef568f",
+    "instance_type_ephemeral_gb" : "0",
+    "image_location" : "snapshot",
+    "image_state" : "available",
+    "image_type" : "snapshot",
+    "owner_id" : "7fb44a8ffc6e419497d94b8b2c13fee5",
+    "user_id" : "7e84a35aed5c41a491c0aee8b7c7a9be",
+    "instance_type_name" : "m1.tiny",
+    "instance_type_rxtx_factor" : "1.0",
+    "instance_uuid" : "30d563ce-f7a7-476a-b7e9-9baa1b2a4453"
+  }
+}
+```
+
+### Get Image Metadata
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/images/017bec68-05d4-42e8-834a-b3a64ba7341e/metadata/owner_id
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-d2b87c20-c6f2-4bba-805d-99421416528e
+Content-Type: application/json
+Date: Thu, 18 Feb 2016 10:45:29 GMT
+Content-Length: 72
+
+{
+  "meta" : {
+    "owner_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+  }
+}
+```
+
+### Create Image Metadata Items
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X PUT -H "Content-type: application/json" http://localhost:9999/v2/1/images/017bec68-05d4-42e8-834a-b3a64ba7341e/metadata/ -d '{"metadata":{"foo":"FOO VALUE"}}'
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-86c5fc3e-5727-48bf-b233-8feb0c4e55a0
+Content-Type: application/json
+Date: Thu, 18 Feb 2016 10:46:59 GMT
+Content-Length: 48
+
+{
+  "metadata" : {
+    "foo" : "FOO VALUE"
+  }
+}
+```
+
+### Update Image Metadata Items
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X POST -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/metadata/ -d '{"metadata":{"foo":"FOO VALUE2"}}'
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-7cab450e-8180-4329-88d9-a3e4a92e6770
+Content-Type: application/json
+Date: Thu, 18 Feb 2016 10:08:09 GMT
+Content-Length: 122
+
+{
+  "metadata" : {
+    "host" : "9df08b69043efd9f65a52b7302a4a640e4187700bc9aeb056df76f5d",
+    "foo" : "FOO VALUE2"
+  }
+}
+```
+
+### Create Server Metadata Item
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X PUT -H "Content-type: application/json" http://localhost:9999/v2/1/images/017bec68-05d4-42e8-834a-b3a64ba7341e/metadata/foo2 -d '{"meta":{"foo2":"FOO VALUE"}}'
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-37c61ee0-6ff1-45f2-80c2-fa05bfad17c3
+Content-Type: application/json
+Date: Thu, 18 Feb 2016 11:00:44 GMT
+Content-Length: 45
+
+{
+  "meta" : {
+    "foo2" : "FOO VALUE"
+  }
+}
+```
+
+### Remove Image Metadata Item
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X DELETE -H "Content-type: application/json" http://localhost:9999/v2/1/images/017bec68-05d4-42e8-834a-b3a64ba7341e/metadata/foo
+```
+response:
+```json
+HTTP/1.1 204 No Content
+Server: grizzly/2.3.8
+x-compute-request-id: req-87d1b226-f293-40b8-a18c-d2f99045d3cc
+Date: Thu, 18 Feb 2016 11:04:25 GMT
 ```

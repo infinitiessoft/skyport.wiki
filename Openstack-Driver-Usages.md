@@ -2,6 +2,9 @@
 
 - [Environment](#environment)
 - [Usages](#usages)
+    - [Versions](#versions)
+        - [List Versions](#list-versions)
+        - [Get Versions](#get-version)
     - [Servers](#servers)
         - [Add Server](#add-server)
         - [List Servers](#list-servers)
@@ -40,12 +43,82 @@
         - [Update Image Metadata Items](#update-image-metadata-items)
         - [Create Image Metadata Item](#create-image-metadata-item)
         - [Remove Image Metadata Item](#remove-image-metadata-item)
+    - [Limits](#limits)
+        - [List Limits](#list-limits)
+    - [Availability Zone](#availability-zone)
+        - [List Availability Zone](#list-availability-zone)
+        - [List Availability Zone Detail](#list-availability-zone-detail)
 
 # Environment
 
 * Suse cloud
 
 # Usages
+
+## Versions
+
+### List Versions
+command:    
+```json   
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-eb195187-8646-4fa9-8994-a273fc32d203
+Content-Type: application/json
+Date: Fri, 19 Feb 2016 02:38:25 GMT
+Content-Length: 204
+
+{
+  "versions" : [ {
+    "id" : "v2.0",
+    "status" : "CURRENT",
+    "updated" : "2011-01-21T11:33:21Z",
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/"
+    } ]
+  } ]
+}
+```
+
+### Get Version
+command:    
+```json   
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-07b85a38-cfac-4eb3-ae88-297ca2dfeefd
+Content-Type: application/json
+Date: Fri, 19 Feb 2016 02:41:00 GMT
+Content-Length: 442
+
+{
+  "version" : {
+    "id" : "v2.0",
+    "status" : "CURRENT",
+    "updated" : "2011-01-21T11:33:21Z",
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/"
+    }, {
+      "rel" : "describedby",
+      "href" : "http://doc.openstack.org/",
+      "type" : "text/html"
+    } ],
+    "media-types" : [ {
+      "base" : "application/json",
+      "type" : "application/vnd.openstack.compute+json;version=2"
+    } ]
+  }
+}
+```
+
 ## Servers
 
 ### Add Server
@@ -945,4 +1018,92 @@ HTTP/1.1 204 No Content
 Server: grizzly/2.3.8
 x-compute-request-id: req-87d1b226-f293-40b8-a18c-d2f99045d3cc
 Date: Thu, 18 Feb 2016 11:04:25 GMT
+```
+
+## Limits
+
+### List Limits
+command:    
+```json   
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/limits
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-aa68fb60-3e81-421d-834b-4a634eb29f76
+Content-Type: application/json
+Date: Fri, 19 Feb 2016 02:30:02 GMT
+Content-Length: 404
+
+{
+  "limits" : {
+    "rate" : [ ],
+    "absolute" : {
+      "maxServerMeta" : -1,
+      "maxPersonality" : -1,
+      "maxImageMeta" : -1,
+      "maxPersonalitySize" : -1,
+      "maxTotalCores" : -1,
+      "maxTotalInstances" : -1,
+      "maxTotalRAMSize" : -1,
+      "maxSecurityGroupRules" : -1,
+      "maxTotalKeypairs" : -1,
+      "maxSecurityGroups" : -1,
+      "maxTotalFloatingIps" : -1
+    }
+  }
+}
+```
+
+## Availability Zone
+
+### List Availability Zone
+command:    
+```json     
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/os-availability-zone
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-8d6c2a15-b54d-40de-8487-8d8ee974c97e
+Content-Type: application/json
+Date: Fri, 19 Feb 2016 06:22:37 GMT
+Content-Length: 136
+
+{
+  "availabilityZoneInfo" : [ {
+    "zoneState" : {
+      "available" : true
+    },
+    "zoneName" : "nova",
+    "hosts" : null
+  } ]
+}
+```
+
+### List Availability Zone Detail
+command:    
+```json     
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/os-availability-zone/detail
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-1195111a-6fdf-4c5f-bf72-a4bb4e258560
+Content-Type: application/json
+Date: Fri, 19 Feb 2016 06:31:00 GMT
+Content-Length: 135
+
+{
+  "availabilityZoneInfo" : [ {
+    "zoneState" : {
+      "available" : true
+    },
+    "zoneName" : "nova",
+    "hosts" : { }
+  } ]
+}
 ```

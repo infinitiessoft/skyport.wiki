@@ -21,6 +21,8 @@
     - [Server Ips](#server-ips)
         - [List Server Ips](#list-server-ips)
         - [Get Server Ips](#get-server-ips)
+    - [Server Volume attachments](#server-volume-attachments)
+        - [List Server Volume attachments](#list-server-volume-attachments)
     - [Server Metadata](#server-metadata)
         - [List Server Metadata](#list-server-metadata)
         - [Get Server Metadata](#get-server-metadata)
@@ -530,6 +532,32 @@ Content-Length: 133
   }, {
     "version" : 4,
     "addr" : "192.168.123.66"
+  } ]
+}
+```
+
+## Server Volume Attachments
+
+### List Server Volume Attachments
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/os-volume_attachments
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-dc1820f1-e75f-4765-bab7-f3a43675c29e
+Content-Type: application/json
+Date: Fri, 19 Feb 2016 11:29:39 GMT
+Content-Length: 228
+
+{
+  "volumeAttachments" : [ {
+    "id" : "f33a5c03-910d-47a6-af99-e8534853792c",
+    "volumeId" : "f33a5c03-910d-47a6-af99-e8534853792c",
+    "serverId" : "94ca9931-8517-4eb7-9ce2-5ad777ec9d64",
+    "device" : "/dev/vdc"
   } ]
 }
 ```

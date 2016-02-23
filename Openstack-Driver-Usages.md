@@ -23,6 +23,9 @@
         - [Get Server Ips](#get-server-ips)
     - [Server Volume attachments](#server-volume-attachments)
         - [List Server Volume attachments](#list-server-volume-attachments)
+        - [Get Server Volume attachment](#get-server-volume-attachment)
+        - [Attach Server Volume attachment](#attach-server-volume-attachment)
+        - [Detach Server Volume attachment](#detach-server-volume-attachment)
     - [Server Metadata](#server-metadata)
         - [List Server Metadata](#list-server-metadata)
         - [Get Server Metadata](#get-server-metadata)
@@ -560,6 +563,68 @@ Content-Length: 228
     "device" : "/dev/vdc"
   } ]
 }
+```
+
+### Get Server Volume Attachment
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/os-volume_attachments/f3a5c03-910d-47a6-af99-e8534853792c
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-a8b2cd42-98ac-4968-aada-316e594fe78a
+Content-Type: application/json
+Date: Tue, 23 Feb 2016 02:12:02 GMT
+Content-Length: 223
+
+{
+  "volumeAttachment" : {
+    "id" : "f33a5c03-910d-47a6-af99-e8534853792c",
+    "volumeId" : "f33a5c03-910d-47a6-af99-e8534853792c",
+    "serverId" : "94ca9931-8517-4eb7-9ce2-5ad777ec9d64",
+    "device" : "/dev/vdc"
+  }
+}
+```
+
+### Attach Server Volume Attachment
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X POST -H "Content-type: application/json"  -d '{"volumeAttachment": { "volumeId": "f33a5c03-910d-47a6-af99-e8534853792c", "device": "/dev/vdd"}}' http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/os-volume_attachments/
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-60266cc7-15ab-42b6-bc6c-97ae8dfc1161
+Content-Type: application/json
+Date: Tue, 23 Feb 2016 03:46:22 GMT
+Content-Length: 223
+
+{
+  "volumeAttachment" : {
+    "id" : "f33a5c03-910d-47a6-af99-e8534853792c",
+    "volumeId" : "f33a5c03-910d-47a6-af99-e8534853792c",
+    "serverId" : "94ca9931-8517-4eb7-9ce2-5ad777ec9d64",
+    "device" : "/dev/vdd"
+  }
+}
+```
+
+### Detach Server Volume Attachment
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X DELETE -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/os-volume_attachments/f33a5c03-910d-47a6-af99-e8534853792c
+```
+response:
+```json
+HTTP/1.1 202 Accepted
+Server: grizzly/2.3.8
+x-compute-request-id: req-05ad2850-d92e-4a79-90d7-75a0d28bc4e3
+Date: Tue, 23 Feb 2016 03:45:11 GMT
+Content-Length: 0
 ```
 
 ## Server Metadata

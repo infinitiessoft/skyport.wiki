@@ -12,7 +12,7 @@
         - [Get Server](#get-server)
         - [Update Server(not implemented yet)](#update-server)
         - [Remove Server](#remove-server)
-    - [Servers Action](#servers-action)
+    - [Server Actions](#server-actions)
         - [Start Server](#start-server)
         - [Stop Server](#stop-server)
         - [Hard Reboot Server](#hard-reboot-server)
@@ -53,6 +53,12 @@
     - [Availability Zone](#availability-zone)
         - [List Availability Zone](#list-availability-zone)
         - [List Availability Zone Detail](#list-availability-zone-detail)
+    - [Volume](#volumes)
+        - [Add Volume](#add-volume)
+        - [List Volumes](#list-volumes)
+        - [List Volumes Detail](#list-volumes-detail)
+        - [Get Volume](#get-volume)
+        - [Remove Volume](#remove-volume)
 
 # Environment
 
@@ -413,7 +419,7 @@ x-compute-request-id: req-5d78e44d-4599-46a1-9f8e-423457300f09
 Date: Mon, 15 Feb 2016 03:43:38 GMT
 ```
 
-## Servers
+## Server Actions
 
 ### Start Server
 command:    
@@ -1199,4 +1205,244 @@ Content-Length: 135
     "hosts" : { }
   } ]
 }
+```
+
+## Volumes
+
+### Add Volume
+command:    
+```json   
+curl -si -H"X-Auth-Token:1:admin" -X POST -H "Content-type: application/json" -d '{"volume":{"display_name":"vol-001","display_description":"Another Volume.","size":"1","volume_type": "4aafe9fb-3e33-4ffd-adb0-3d95c76370ce","metadata": {"contents": "junk"},"availability_zone": "nova"}}' http://localhost:9999/v2/1/os-volumes
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-91c5b4f4-0f71-4e3c-9c64-4529f45b14fa
+Content-Type: application/json
+Date: Tue, 23 Feb 2016 10:59:59 GMT
+Content-Length: 395
+
+{
+  "volume" : {
+    "id" : "6c10c83b-bb5f-42d2-967b-ca3870cbef9c",
+    "status" : "PENDING",
+    "availabilityZone" : "nova",
+    "volumeType" : "disk",
+    "snapshotId" : null,
+    "attachments" : [ ],
+    "metadata" : {
+      "contents" : "junk"
+    },
+    "createdAt" : "2016-02-23T10:53:04Z",
+    "size" : 1,
+    "displayName" : "vol-001",
+    "displayDescription" : "Another Volume."
+  }
+}
+```
+
+### List Volumes
+command:    
+```json
+ curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/os-volumes
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-70c30e2f-1efb-4ae4-b207-b836735e1ede
+Content-Type: application/json
+Date: Tue, 23 Feb 2016 11:01:57 GMT
+Content-Length: 1702
+
+{
+  "volumes" : [ {
+    "id" : "6c10c83b-bb5f-42d2-967b-ca3870cbef9c",
+    "status" : "AVAILABLE",
+    "availabilityZone" : "nova",
+    "volumeType" : "disk",
+    "snapshotId" : null,
+    "attachments" : [ ],
+    "metadata" : {
+      "contents" : "junk"
+    },
+    "createdAt" : "2016-02-23T10:53:04Z",
+    "size" : 1,
+    "displayName" : "vol-001",
+    "displayDescription" : "Another Volume."
+  }, {
+    "id" : "bf9a6546-c99f-4161-b975-e91c94f37302",
+    "status" : "AVAILABLE",
+    "availabilityZone" : "nova",
+    "volumeType" : null,
+    "snapshotId" : null,
+    "attachments" : [ ],
+    "metadata" : { },
+    "createdAt" : "2015-09-25T06:08:00Z",
+    "size" : 1,
+    "displayName" : null,
+    "displayDescription" : null
+  }, {
+    "id" : "2eff7b83-414a-4f88-b97f-6be2d4e72dd5",
+    "status" : "AVAILABLE",
+    "availabilityZone" : "nova",
+    "volumeType" : "disk",
+    "snapshotId" : null,
+    "attachments" : [ ],
+    "metadata" : {
+      "readonly" : "False"
+    },
+    "createdAt" : "2015-07-16T06:17:18Z",
+    "size" : 1,
+    "displayName" : null,
+    "displayDescription" : null
+  }, {
+    "id" : "f33a5c03-910d-47a6-af99-e8534853792c",
+    "status" : "AVAILABLE",
+    "availabilityZone" : "nova",
+    "volumeType" : "disk",
+    "snapshotId" : null,
+    "attachments" : [ {
+      "id" : "f33a5c03-910d-47a6-af99-e8534853792c",
+      "volumeId" : "f33a5c03-910d-47a6-af99-e8534853792c",
+      "serverId" : "94ca9931-8517-4eb7-9ce2-5ad777ec9d64",
+      "device" : "/dev/vdd"
+    } ],
+    "metadata" : {
+      "attached_mode" : "rw",
+      "readonly" : "False"
+    },
+    "createdAt" : "2015-07-16T06:13:40Z",
+    "size" : 1,
+    "displayName" : "vol",
+    "displayDescription" : null
+  } ]
+}
+```
+
+### List Volumes Detail
+command:    
+```json
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/os-volumes/detail
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-2c9a70fd-810a-4034-bd81-e47048c38b9d
+Content-Type: application/json
+Date: Tue, 23 Feb 2016 11:03:40 GMT
+Content-Length: 1702
+
+{
+  "volumes" : [ {
+    "id" : "6c10c83b-bb5f-42d2-967b-ca3870cbef9c",
+    "status" : "AVAILABLE",
+    "availabilityZone" : "nova",
+    "volumeType" : "disk",
+    "snapshotId" : null,
+    "attachments" : [ ],
+    "metadata" : {
+      "contents" : "junk"
+    },
+    "createdAt" : "2016-02-23T10:53:04Z",
+    "size" : 1,
+    "displayName" : "vol-001",
+    "displayDescription" : "Another Volume."
+  }, {
+    "id" : "bf9a6546-c99f-4161-b975-e91c94f37302",
+    "status" : "AVAILABLE",
+    "availabilityZone" : "nova",
+    "volumeType" : null,
+    "snapshotId" : null,
+    "attachments" : [ ],
+    "metadata" : { },
+    "createdAt" : "2015-09-25T06:08:00Z",
+    "size" : 1,
+    "displayName" : null,
+    "displayDescription" : null
+  }, {
+    "id" : "2eff7b83-414a-4f88-b97f-6be2d4e72dd5",
+    "status" : "AVAILABLE",
+    "availabilityZone" : "nova",
+    "volumeType" : "disk",
+    "snapshotId" : null,
+    "attachments" : [ ],
+    "metadata" : {
+      "readonly" : "False"
+    },
+    "createdAt" : "2015-07-16T06:17:18Z",
+    "size" : 1,
+    "displayName" : null,
+    "displayDescription" : null
+  }, {
+    "id" : "f33a5c03-910d-47a6-af99-e8534853792c",
+    "status" : "AVAILABLE",
+    "availabilityZone" : "nova",
+    "volumeType" : "disk",
+    "snapshotId" : null,
+    "attachments" : [ {
+      "id" : "f33a5c03-910d-47a6-af99-e8534853792c",
+      "volumeId" : "f33a5c03-910d-47a6-af99-e8534853792c",
+      "serverId" : "94ca9931-8517-4eb7-9ce2-5ad777ec9d64",
+      "device" : "/dev/vdd"
+    } ],
+    "metadata" : {
+      "attached_mode" : "rw",
+      "readonly" : "False"
+    },
+    "createdAt" : "2015-07-16T06:13:40Z",
+    "size" : 1,
+    "displayName" : "vol",
+    "displayDescription" : null
+  } ]
+}
+```
+
+### Get Volume
+command:    
+```json
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/os-volumes/6c10c83b-bb5f-42d2-967b-ca3870cbef9c
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-614fdf75-b694-4273-8017-9248d1199552
+Content-Type: application/json
+Date: Tue, 23 Feb 2016 11:05:54 GMT
+Content-Length: 397
+
+{
+  "volume" : {
+    "id" : "6c10c83b-bb5f-42d2-967b-ca3870cbef9c",
+    "status" : "AVAILABLE",
+    "availabilityZone" : "nova",
+    "volumeType" : "disk",
+    "snapshotId" : null,
+    "attachments" : [ ],
+    "metadata" : {
+      "contents" : "junk"
+    },
+    "createdAt" : "2016-02-23T10:53:04Z",
+    "size" : 1,
+    "displayName" : "vol-001",
+    "displayDescription" : "Another Volume."
+  }
+}
+```
+
+### Remove Volume
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X DELETE -H "Content-type: application/json" http://localhost:9999/v2/1/os-volumes/6c10c83b-bb5f-42d2-967b-ca3870cbef9c
+```
+response:
+```json
+HTTP/1.1 202 Accepted
+Server: grizzly/2.3.8
+x-compute-request-id: req-e715bbb3-2bfa-460c-8ab5-84f0db3028c8
+Date: Tue, 23 Feb 2016 11:09:00 GMT
+Content-Length: 0
 ```

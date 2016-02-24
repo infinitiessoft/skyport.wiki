@@ -77,6 +77,10 @@
         - [Get Security Group](#get-security-group)
         - [Update Security Group(not implemented yet)](#update-security-group)
         - [Remove Security Group](#remove-security-group)
+        - [List Server Security Groups](#list-server-security-groups)
+    - [Security Group Rules](#security-group-rules)
+        - [Add Security Group Rule](#add-security-group-rule)
+        - [Remove Security Group Rule](#remove-security-group-rule)
 
 # Environment
 
@@ -1863,5 +1867,136 @@ HTTP/1.1 202 Accepted
 Server: grizzly/2.3.8
 x-compute-request-id: req-447e16ed-00b8-4b56-8380-27a6b9c44de3
 Date: Wed, 24 Feb 2016 09:39:28 GMT
+Content-Length: 0
+```
+
+### List Server Security Groups
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/os-security-groups
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-3b381ae6-f593-4289-9737-de30021e2cdc
+Content-Type: application/json
+Date: Wed, 24 Feb 2016 10:01:23 GMT
+Content-Length: 1860
+
+{
+  "security_groups" : [ {
+    "id" : "35fa7db8-b51e-4c8f-be35-a17ce2923333",
+    "name" : "default",
+    "description" : "default",
+    "rules" : [ {
+      "id" : "16df1313-7199-439c-8478-9676b2612c48",
+      "group" : {
+        "name" : "default",
+        "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+      },
+      "parent_group_id" : "35fa7db8-b51e-4c8f-be35-a17ce2923333",
+      "from_port" : -1,
+      "to_port" : -1,
+      "ip_protocol" : "ANY",
+      "ip_range" : {
+        "cidr" : null
+      }
+    }, {
+      "id" : "0aef5724-3177-470c-8d3d-842e141212c1",
+      "group" : {
+        "name" : "default",
+        "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+      },
+      "parent_group_id" : "35fa7db8-b51e-4c8f-be35-a17ce2923333",
+      "from_port" : -1,
+      "to_port" : -1,
+      "ip_protocol" : "ANY",
+      "ip_range" : {
+        "cidr" : null
+      }
+    } ],
+    "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+  }, {
+    "id" : "35fa7db8-b51e-4c8f-be35-a17ce2923333",
+    "name" : "default",
+    "description" : "default",
+    "rules" : [ {
+      "id" : "16df1313-7199-439c-8478-9676b2612c48",
+      "group" : {
+        "name" : "default",
+        "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+      },
+      "parent_group_id" : "35fa7db8-b51e-4c8f-be35-a17ce2923333",
+      "from_port" : -1,
+      "to_port" : -1,
+      "ip_protocol" : "ANY",
+      "ip_range" : {
+        "cidr" : null
+      }
+    }, {
+      "id" : "0aef5724-3177-470c-8d3d-842e141212c1",
+      "group" : {
+        "name" : "default",
+        "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+      },
+      "parent_group_id" : "35fa7db8-b51e-4c8f-be35-a17ce2923333",
+      "from_port" : -1,
+      "to_port" : -1,
+      "ip_protocol" : "ANY",
+      "ip_range" : {
+        "cidr" : null
+      }
+    } ],
+    "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+  } ]
+}
+```
+
+## Security Group Rules
+
+### Add Security Group Rule
+command:    
+```json   
+curl -si -H"X-Auth-Token:1:admin" -X POST -H "Content-type: application/json" -d '{"security_group_rule": {"from_port": "443","ip_protocol": "tcp","to_port": "443","cidr": "0.0.0.0/0","parent_group_id": "e2caf88c-b2d0-4aa5-b699-bcd1e268c476"}}' http://localhost:9999/v2/1/os-security-group-rules
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-5b147f29-33d5-400d-b724-cb7585969a68
+Content-Type: application/json
+Date: Wed, 24 Feb 2016 11:26:07 GMT
+Content-Length: 375
+
+{
+  "security_group_rule" : {
+    "id" : "bb65154c-e9e8-4832-b7b1-5418d934de59",
+    "group" : {
+      "name" : "sg_01",
+      "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+    },
+    "parent_group_id" : "e2caf88c-b2d0-4aa5-b699-bcd1e268c476",
+    "from_port" : 443,
+    "to_port" : 443,
+    "ip_protocol" : "TCP",
+    "ip_range" : {
+      "cidr" : "0.0.0.0/0"
+    }
+  }
+}
+```
+
+### Remove Security Group Rule
+command:    
+```json
+ curl -si -H"X-Auth-Token:1:admin" -X DELETE -H "Content-type: application/json" http://localhost:9999/v2/1/os-security-group-rules/86238c05-9075-4ae7-8e45-18caecb2460d
+```
+response:
+```json
+HTTP/1.1 202 Accepted
+Server: grizzly/2.3.8
+x-compute-request-id: req-d01b15ab-4be0-42ff-a19e-4b8fb680aaca
+Date: Wed, 24 Feb 2016 11:40:28 GMT
 Content-Length: 0
 ```

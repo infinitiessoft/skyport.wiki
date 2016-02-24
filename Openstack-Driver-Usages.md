@@ -59,6 +59,12 @@
         - [List Volumes Detail](#list-volumes-detail)
         - [Get Volume](#get-volume)
         - [Remove Volume](#remove-volume)
+    - [Snapshot](#snapshots)
+        - [Add Snapshot](#add-snapshot)
+        - [List Snapshots](#list-snapshots)
+        - [List Snapshots Detail](#list-snapshots-detail)
+        - [Get Snapshot](#get-snapshot)
+        - [Remove Snapshot](#remove-snapshot)
 
 # Environment
 
@@ -1444,5 +1450,129 @@ HTTP/1.1 202 Accepted
 Server: grizzly/2.3.8
 x-compute-request-id: req-e715bbb3-2bfa-460c-8ab5-84f0db3028c8
 Date: Tue, 23 Feb 2016 11:09:00 GMT
+Content-Length: 0
+```
+
+## Snapshots
+
+### Add Snapshot
+command:    
+```json   
+curl -si -H"X-Auth-Token:1:admin" -X POST -H "Content-type: application/json" -d '{"snapshot": {"display_name": "snap-001","display_description": "Daily backup","volume_id":"bf9a6546-c99f-4161-b975-e91c94f37302"}}'  http://localhost:9999/v2/1/os-snapshots/
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-6cbcbab3-526d-4b71-8016-b12df63d63a2
+Content-Type: application/json
+Date: Wed, 24 Feb 2016 02:39:22 GMT
+Content-Length: 290
+
+{
+  "snapshot" : {
+    "id" : "3b7bae32-2f27-45d2-b08d-26494a64e221",
+    "status" : "PENDING",
+    "volumeId" : "bf9a6546-c99f-4161-b975-e91c94f37302",
+    "size" : 1,
+    "createdAt" : "2016-02-24T02:32:26Z",
+    "displayName" : "snap-001",
+    "displayDescription" : "Daily backup"
+  }
+}
+```
+
+### List Snapshots
+command:    
+```json
+ curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/os-snapshots
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-04e7a989-6b86-40f1-8ab1-071df9df30be
+Content-Type: application/json
+Date: Wed, 24 Feb 2016 02:27:13 GMT
+Content-Length: 287
+
+{
+  "snapshots" : [ {
+    "id" : "5dc8e609-1a76-4328-9316-7bc698fc689b",
+    "status" : "AVAILABLE",
+    "volumeId" : "bf9a6546-c99f-4161-b975-e91c94f37302",
+    "size" : 1,
+    "createdAt" : "2016-02-24T02:14:25Z",
+    "displayName" : "snapshot-1",
+    "displayDescription" : ""
+  } ]
+}
+```
+
+### List Snapshots Detail
+command:    
+```json
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/os-snapshots/detail
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-224c611b-0dea-43d6-a6fe-9dee07c0cade
+Content-Type: application/json
+Date: Wed, 24 Feb 2016 02:31:28 GMT
+Content-Length: 287
+
+{
+  "snapshots" : [ {
+    "id" : "5dc8e609-1a76-4328-9316-7bc698fc689b",
+    "status" : "AVAILABLE",
+    "volumeId" : "bf9a6546-c99f-4161-b975-e91c94f37302",
+    "size" : 1,
+    "createdAt" : "2016-02-24T02:14:25Z",
+    "displayName" : "snapshot-1",
+    "displayDescription" : ""
+  } ]
+}
+```
+
+### Get Snapshot
+command:    
+```json
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/os-snapshots/5dc8e609-1a76-4328-9316-7bc698fc689b
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-aff21033-5889-4b23-9c78-ea176b8ba3ab
+Content-Type: application/json
+Date: Wed, 24 Feb 2016 02:32:07 GMT
+Content-Length: 282
+
+{
+  "snapshot" : {
+    "id" : "5dc8e609-1a76-4328-9316-7bc698fc689b",
+    "status" : "AVAILABLE",
+    "volumeId" : "bf9a6546-c99f-4161-b975-e91c94f37302",
+    "size" : 1,
+    "createdAt" : "2016-02-24T02:14:25Z",
+    "displayName" : "snapshot-1",
+    "displayDescription" : ""
+  }
+}
+```
+
+### Remove Snapshot
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X DELETE -H "Content-type: application/json" http://localhost:9999/v2/1/os-snapshots/3b7bae32-2f27-45d2-b08d-26494a64e221
+```
+response:
+```json
+HTTP/1.1 202 Accepted
+Server: grizzly/2.3.8
+x-compute-request-id: req-250cc6c7-beb3-4aa5-952c-aa9a90804f97
+Date: Wed, 24 Feb 2016 02:55:16 GMT
 Content-Length: 0
 ```

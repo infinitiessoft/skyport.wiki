@@ -71,6 +71,12 @@
         - [List Keypairs](#list-keypairs)
         - [Get Keypair](#get-keypair)
         - [Remove Keypair](#remove-keypair)
+    - [Security Groups](#security-groups)
+        - [Add Security Group](#add-security-group)
+        - [List Security Groups](#list-security-groups)
+        - [Get Security Group](#get-security-group)
+        - [Update Security Group(not implemented yet)](#update-security-group)
+        - [Remove Security Group](#remove-security-group)
 
 # Environment
 
@@ -1690,5 +1696,172 @@ HTTP/1.1 202 Accepted
 Server: grizzly/2.3.8
 x-compute-request-id: req-b25630ee-9744-4842-81f7-63f081d1e8af
 Date: Wed, 24 Feb 2016 05:10:07 GMT
+Content-Length: 0
+```
+
+
+## Security Groups
+
+### Add Security Group
+command:    
+```json   
+curl -si -H"X-Auth-Token:1:admin" -X POST -H "Content-type: application/json" -d '{"security_group": {"name": "test","description": "description"}}'  http://localhost:9999/v2/1/os-security-groups/
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-ac474e60-fb63-4b4a-9f5e-184c97feb4e5
+Content-Type: application/json
+Date: Wed, 24 Feb 2016 09:31:25 GMT
+Content-Length: 209
+
+{
+  "security_group" : {
+    "id" : "b9b942c7-de63-4abc-94ff-b3aa7b524a4f",
+    "name" : "test",
+    "description" : "description",
+    "rules" : [ ],
+    "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+  }
+}
+```
+
+### List Security Groups
+command:    
+```json
+ curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/os-security-groups
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-73fa71c6-725f-4e7f-9a3d-d79f4da8a704
+Content-Type: application/json
+Date: Wed, 24 Feb 2016 09:12:48 GMT
+Content-Length: 944
+
+{
+  "security_groups" : [ {
+    "id" : "35fa7db8-b51e-4c8f-be35-a17ce2923333",
+    "name" : "default",
+    "description" : "default",
+    "rules" : [ {
+      "id" : "16df1313-7199-439c-8478-9676b2612c48",
+      "group" : {
+        "name" : "default",
+        "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+      },
+      "parent_group_id" : "35fa7db8-b51e-4c8f-be35-a17ce2923333",
+      "from_port" : -1,
+      "to_port" : -1,
+      "ip_protocol" : "ANY",
+      "ip_range" : {
+        "cidr" : null
+      }
+    }, {
+      "id" : "0aef5724-3177-470c-8d3d-842e141212c1",
+      "group" : {
+        "name" : "default",
+        "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+      },
+      "parent_group_id" : "35fa7db8-b51e-4c8f-be35-a17ce2923333",
+      "from_port" : -1,
+      "to_port" : -1,
+      "ip_protocol" : "ANY",
+      "ip_range" : {
+        "cidr" : null
+      }
+    } ],
+    "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+  } ]
+}
+```
+
+### Get Security Group
+command:    
+```json
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/os-security-groups/35fa7db8-b51e-4c8f-be35-a17ce2923333
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-7190a094-8d84-45d7-a75f-c2ff17c448a0
+Content-Type: application/json
+Date: Wed, 24 Feb 2016 09:22:12 GMT
+Content-Length: 939
+
+{
+  "security_group" : {
+    "id" : "35fa7db8-b51e-4c8f-be35-a17ce2923333",
+    "name" : "default",
+    "description" : "default",
+    "rules" : [ {
+      "id" : "16df1313-7199-439c-8478-9676b2612c48",
+      "group" : {
+        "name" : "default",
+        "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+      },
+      "parent_group_id" : "35fa7db8-b51e-4c8f-be35-a17ce2923333",
+      "from_port" : -1,
+      "to_port" : -1,
+      "ip_protocol" : "ANY",
+      "ip_range" : {
+        "cidr" : null
+      }
+    }, {
+      "id" : "0aef5724-3177-470c-8d3d-842e141212c1",
+      "group" : {
+        "name" : "default",
+        "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+      },
+      "parent_group_id" : "35fa7db8-b51e-4c8f-be35-a17ce2923333",
+      "from_port" : -1,
+      "to_port" : -1,
+      "ip_protocol" : "ANY",
+      "ip_range" : {
+        "cidr" : null
+      }
+    } ],
+    "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+  }
+}
+```
+
+### Update Security Group
+command:    
+```json
+curl -si -H"X-Auth-Token:1:admin" -X PUT -H "Content-type: application/json" -d '{"security_group": {"name": "test2","description": "description2"}}'  http://localhost:9999/v2/1/os-security-groups/b9b942c7-de63-4abc-94ff-b3aa7b524a4f
+```
+response:
+```json
+HTTP/1.1 501 Not Implemented
+Server: grizzly/2.3.8
+x-compute-request-id: req-7df2bf7d-8b32-40f0-94aa-5e184bbfc3f6
+Content-Type: application/json
+Date: Wed, 24 Feb 2016 09:34:54 GMT
+Connection: close
+Content-Length: 88
+
+{
+  "notImplemented" : {
+    "code" : 501,
+    "message" : "service not supported"
+  }
+}
+```
+
+### Remove Security Group
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X DELETE -H "Content-type: application/json" http://localhost:9999/v2/1/os-security-groups/b9b942c7-de63-4abc-94ff-b3aa7b524a4f
+```
+response:
+```json
+HTTP/1.1 202 Accepted
+Server: grizzly/2.3.8
+x-compute-request-id: req-447e16ed-00b8-4b56-8380-27a6b9c44de3
+Date: Wed, 24 Feb 2016 09:39:28 GMT
 Content-Length: 0
 ```

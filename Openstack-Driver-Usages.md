@@ -65,6 +65,12 @@
         - [List Snapshots Detail](#list-snapshots-detail)
         - [Get Snapshot](#get-snapshot)
         - [Remove Snapshot](#remove-snapshot)
+    - [Keypairs](#keypairs)
+        - [Add Keypair](#add-keypair)
+        - [Import Keypair](#import-keypair)
+        - [List Keypairs](#list-keypairs)
+        - [Get Keypair](#get-keypair)
+        - [Remove Keypair](#remove-keypair)
 
 # Environment
 
@@ -141,26 +147,26 @@ Content-Length: 442
 ### Add Server
 command:    
 ```json   
-curl -si -H "X-Auth-Token:1:admin" -X POST -d '{"server":{"name":"demo","imageRef":"017bec68-05d4-42e8-834a-b3a64ba7341e","flavorRef":"922faa0a-ae78-499c-a494-bfc6e2c26a00","metadata":{"My Server Name":"Apache1"}, "networks":[{"uuid":"ce31c600-7f4c-45f7-8e3b-1b237e52eaa4"}]}}' -H "Content-type: application/json" http://localhost:9999/v2/1/servers
+curl -si -H "X-Auth-Token:1:admin" -X POST -d '{"server":{"name":"demo","imageRef":"017bec68-05d4-42e8-834a-b3a64ba7341e","flavorRef":"922faa0a-ae78-499c-a494-bfc6e2c26a00","metadata":{"My Server Name":"Apache1"}, "networks":[{"uuid":"ce31c600-7f4c-45f7-8e3b-1b237e52eaa4"}], "os-availability-zone:availability_zone":"nova"}}' -H "Content-type: application/json" http://localhost:9999/v2/1/servers
 ```
 response:
 ```json
 HTTP/1.1 202 Accepted
 Server: grizzly/2.3.8
-x-compute-request-id: req-2aaea3d0-5526-47ae-ac76-ec2e0db7f881
+x-compute-request-id: req-45af4eae-bd83-46bb-9311-f2387e322ca3
 Content-Type: application/json
-Date: Mon, 15 Feb 2016 03:12:45 GMT
+Date: Wed, 24 Feb 2016 04:22:53 GMT
 Content-Length: 331
 
 {
   "server" : {
-    "id" : "aeb5c8ed-3398-4349-9f7a-a7fd02f4d868",
+    "id" : "0daf90a3-fe8a-415a-a8df-8374b3f7ac5d",
     "links" : [ {
       "rel" : "self",
-      "href" : "http://localhost:9999/v2/1/servers/aeb5c8ed-3398-4349-9f7a-a7fd02f4d868"
+      "href" : "http://localhost:9999/v2/1/servers/0daf90a3-fe8a-415a-a8df-8374b3f7ac5d"
     }, {
       "rel" : "bookmark",
-      "href" : "http://localhost:9999/1/servers/aeb5c8ed-3398-4349-9f7a-a7fd02f4d868"
+      "href" : "http://localhost:9999/1/servers/0daf90a3-fe8a-415a-a8df-8374b3f7ac5d"
     } ]
   }
 }
@@ -1574,5 +1580,115 @@ HTTP/1.1 202 Accepted
 Server: grizzly/2.3.8
 x-compute-request-id: req-250cc6c7-beb3-4aa5-952c-aa9a90804f97
 Date: Wed, 24 Feb 2016 02:55:16 GMT
+Content-Length: 0
+```
+
+## Keypairs
+
+### Add Keypair
+command:    
+```json   
+curl -si -H"X-Auth-Token:1:admin" -X POST -H "Content-type: application/json" -d '{"keypair":{"name":"key_03"}}' http://localhost:9999/v2/1/os-keypairs
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-e747d5eb-dd56-4c31-a47d-1305c399f58e
+Content-Type: application/json
+Date: Wed, 24 Feb 2016 05:02:00 GMT
+Content-Length: 2265
+
+{
+  "keypair" : {
+    "name" : "key_03",
+    "fingerprint" : "02:04:c7:77:75:9d:0a:d6:15:2e:03:51:26:56:b0:44",
+    "public_key" : "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDTgIK05FpEbP4yLgSfSJ+iCGFhKsaOeZkSsqzLzH5xe8an7IKwTUS/xKSuJ0uxr2asdq1jb8TnGIlWLNZUsYGP9OimeoeEMvKltgA9DL0wFbkjQF9HsEUiS0Kfu1y66B6IKZhLBIWRFnlohUpx7x8P8Je1CluaZ8vKl7+1c5mQAPj1i41j3p5V6lvnAhi8unCGUbfkWn0bDhnCkVxq01wddbsDOXP09beF7a1E64QyDwss9tKcXszxrybqn8sBtSRqK5WzDsCTeeJPZg8nuuPW6zNRDPfwDcsp0kV5/Dyx+fgUOOdx5IW1vaLDFx6dgvbsAtfv/22pz0uAikJpz66N Generated-by-Nova\n",
+    "private_key" : "-----BEGIN RSA PRIVATE KEY-----\nMIIEogIBAAKCAQEA04CCtORaRGz+Mi4En0ifoghhYSrGjnmZErKsy8x+cXvGp+yC\nsE1Ev8SkridLsa9mrHatY2/E5xiJVizWVLGBj/TopnqHhDLypbYAPQy9MBW5I0Bf\nR7BFIktCn7tcuugeiCmYSwSFkRZ5aIVKce8fD/CXtQpbmmfLype/tXOZkAD49YuN\nY96eVepb5wIYvLpwhlG35Fp9Gw4ZwpFcatNcHXW7Azlz9PW3he2tROuEMg8LLPbS\nnF7M8a8m6p/LAbUkaiuVsw7Ak3niT2YPJ7rj1uszUQz38A3LKdJFefw8sfn4FDjn\nceSFtb2iwxcenYL27ALX7/9tqc9LgIpCac+ujQIDAQABAoIBAG5MvN2doT3CIacF\nvL9c3nNgL3i/GCHBZIUNzXPTR7XjOSzl+Rn8kff4k3GHaMBXmxIiKjaLWYKzlxvr\n8jLlB46NyK7Zg8b70vN8wQ8Vj6x+B7lMnuQCF2vVF/+5dJi86P9VweiNiSKrN9G8\ngaB9dhOYA2YU6sTRkMQs83urt9AS3sgvkCM9ZdSW4ENaE0pgRS0byBvOnhEbFhT1\naNZ4zdwF/N2uY1Q1hvFq2FTjj64OaZqP1xKJB+aaWYvmUSokjCvE0lWDTTDwzpz4\nH6yqbYmrTs7JgHjRn7lq5sbyNYTq+ZM5/2stPD9Cp2KKGvEablWLjS8P8k64ijxm\n9U8KwgECgYEA9Bg7JEkJJz7dRuAky+6PdPoA+DmtXZD/Hs2KshGy1ky43T11jVyv\n8iVhnEqrdG/nyr00DyQ1+nL4Wc044K5pZ9hNYg6yoyhSNJ3fkJ5We62brlQWuTVg\n5TPbLgwUQNBFq3nw9hXr1KXaXkZbaTY2iTCTk6Pmhf9UYTryqociFs0CgYEA3dFT\nw4U+OuYerX7esDoTMnS20OWxju+DGXT2Yh0SxKq7z55XqOqCLaYK88C2GlKMdjlP\nrAHbxlk/CCaWBU03STfnO/BMVdU7L7HsoDTqv+LGzggmYfIaJXCeuH/rk2KMBzoY\nWGK5A6kGjndrRIwQrRHIUd1p5MjiTXreVTkCdsECgYBVr8PjIvhhnIHVBY4lQKN/\nbtu0R5sCQ4oraAAOLoRXEiu7Dn4bl7P0DwdK9DNn9niqBO0ne5CvUHi6HX6f8Nnz\nqEzR5VL0T408B0eZ3tuBIxqJgd9QONrA2wlQCtF5RyON5Iqf+GYHCgm0GoKwVmWi\nlzjXFSwxUcZvM2BIWJOw6QKBgCCGs2u2PBvS5qi2M91PhsUdTDlxlQnKoUS4W/Cj\nJr9j8cpOA7inOpOLB4watBlEBYjIeqBUXW/GYnHFhrYcToEUC3pEkEz9yYIC6xnK\n6KlejZxkoYw3PhJDY2LWjyq7hqEAqdU8FLkureFyLW6Nw1w9gUxP1VlRA64s2DFS\n/MOBAoGADAL1qi8K4KLvvFFQtAPKaec1KyYzeOj4PQm0f2sg90K6u4+SEZ0RSG5h\nXK9pW8FosVw9fEzHNpvu4eU39kU3Fi9bCX3Y9ne5tLOEKDx8wLN3HSlkESUcKrZH\nw7Pn4uafaRsAKgENLx6dRcSxh4y+6hHzc4iYnQ0RD//1ILWHAyQ=\n-----END RSA PRIVATE KEY-----\n"
+  }
+}
+```
+
+### Import Keypair
+command:    
+```json   
+curl -si -H"X-Auth-Token:1:admin" -X POST -H "Content-type: application/json" -d '{"keypair":{"name":"key_05","public_key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC9yWAUZjQizmEuIWS+SYbF8Nw7KJkfkQJgaVTWcYQaVrkQuJ/3RQe8h5sllHVrJmkXrESqip98km3d24nFTnJpof+f7KKm4hMfVXhEDdb+Ecp/qkjgRMvGeVXJ3Rva2q4QkNjn61AstyT4/ei/B9ts2KUZC6RKAvmWmcddlFrbdklLU/kQWlQYShgfaRA9FKj4E19zsRW8BY/AKC0cwj+9LxRQ1pnN07EiMDObSlDZ/OZ5dqH0KCBUFOtVBsqFPux2BV1rzXvXyH6+Ww7/1F4WmM//oK2VniMarBzSPT9QPfbQmNAEvzbKgy1qrmi1Gbwe/Lsx3fa3fbKmgbVJx/Cp Generated-by-Pohsun\n"}}' http://localhost:9999/v2/1/os-keypairs
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-27b7a687-a0c9-4297-be0d-44fcc5718258
+Content-Type: application/json
+Date: Wed, 24 Feb 2016 05:05:40 GMT
+Content-Length: 541
+
+{
+  "keypair" : {
+    "name" : "key_05",
+    "fingerprint" : "d9:05:79:13:de:03:07:df:99:91:77:76:a9:39:4f:85",
+    "public_key" : "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC9yWAUZjQizmEuIWS+SYbF8Nw7KJkfkQJgaVTWcYQaVrkQuJ/3RQe8h5sllHVrJmkXrESqip98km3d24nFTnJpof+f7KKm4hMfVXhEDdb+Ecp/qkjgRMvGeVXJ3Rva2q4QkNjn61AstyT4/ei/B9ts2KUZC6RKAvmWmcddlFrbdklLU/kQWlQYShgfaRA9FKj4E19zsRW8BY/AKC0cwj+9LxRQ1pnN07EiMDObSlDZ/OZ5dqH0KCBUFOtVBsqFPux2BV1rzXvXyH6+Ww7/1F4WmM//oK2VniMarBzSPT9QPfbQmNAEvzbKgy1qrmi1Gbwe/Lsx3fa3fbKmgbVJx/Cp Generated-by-Pohsun\n"
+  }
+}
+```
+
+### List Keypairs
+command:    
+```json
+ curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/os-keypairs
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-2ecd8c4f-cedd-4010-812b-f01af6247c32
+Content-Type: application/json
+Date: Wed, 24 Feb 2016 04:50:07 GMT
+Content-Length: 544
+
+{
+  "keypairs" : [ {
+    "name" : "key_01",
+    "fingerprint" : "8b:ae:d9:db:94:70:13:1d:1f:e4:9e:4f:62:70:49:1f",
+    "public_key" : "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDI51vktAYHRYJMNjp8qoHRy/X7fTaDI/z00m22EGR8Z3Bbkw0Tf2uKyb/Ep4mxDSBdhaHbHXa+iQTo+xmJ/RaaXSmH+mSRtjZX6Bda30+KxvqZZWXQI+mYTYZ6ZkdGJ88dYO7milXj5uYHUwCyXgQds4QXUl1pGkBBeuZfP7/DnlXsbUlKmepXkVK6LsYPkxV9EimszitdTUmUvQJ4feYsgqwb7SYNX4BJIjn7YvvkV9W80PkhuIJCIv+OohnIMMJbN1H7HNtkDZQzzrARJ5N/XBsrTPbMq1lRCIsqTSjmjPe+QeS34CJ2EMy0QGx8u0Dt+YIckIrGqHq3VqQroH65 Generated-by-Nova\n"
+  } ]
+}
+```
+
+### Get Keypair
+command:    
+```json
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/os-keypairs/key_01
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-d7ac1dd8-89f9-4c53-8027-af8a7754583d
+Content-Type: application/json
+Date: Wed, 24 Feb 2016 04:54:47 GMT
+Content-Length: 591
+
+{
+  "keyPair" : {
+    "name" : "key_01",
+    "fingerprint" : "8b:ae:d9:db:94:70:13:1d:1f:e4:9e:4f:62:70:49:1f",
+    "user_id" : "7fb44a8ffc6e419497d94b8b2c13fee5",
+    "public_key" : "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDI51vktAYHRYJMNjp8qoHRy/X7fTaDI/z00m22EGR8Z3Bbkw0Tf2uKyb/Ep4mxDSBdhaHbHXa+iQTo+xmJ/RaaXSmH+mSRtjZX6Bda30+KxvqZZWXQI+mYTYZ6ZkdGJ88dYO7milXj5uYHUwCyXgQds4QXUl1pGkBBeuZfP7/DnlXsbUlKmepXkVK6LsYPkxV9EimszitdTUmUvQJ4feYsgqwb7SYNX4BJIjn7YvvkV9W80PkhuIJCIv+OohnIMMJbN1H7HNtkDZQzzrARJ5N/XBsrTPbMq1lRCIsqTSjmjPe+QeS34CJ2EMy0QGx8u0Dt+YIckIrGqHq3VqQroH65 Generated-by-Nova\n"
+  }
+}
+```
+
+### Remove Keypair
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X DELETE -H "Content-type: application/json" http://localhost:9999/v2/1/os-keypairs/key_05
+```
+response:
+```json
+HTTP/1.1 202 Accepted
+Server: grizzly/2.3.8
+x-compute-request-id: req-b25630ee-9744-4842-81f7-63f081d1e8af
+Date: Wed, 24 Feb 2016 05:10:07 GMT
 Content-Length: 0
 ```

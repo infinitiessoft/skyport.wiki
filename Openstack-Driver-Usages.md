@@ -81,6 +81,16 @@
     - [Security Group Rules](#security-group-rules)
         - [Add Security Group Rule](#add-security-group-rule)
         - [Remove Security Group Rule](#remove-security-group-rule)
+    - [Network](#networks)
+        - [Add Network(not implemented yet)](#add-network)
+        - [List Networks](#list-networks)
+        - [Get Network](#get-network)
+        - [Remove Network(not implemented yet)](#remove-network)
+    - [Port Interfaces](#port-interfaces)
+        - [Add Interface](#add-interface)
+        - [List Interfaces](#list-interfaces)
+        - [Get Interface](#get-interface)
+        - [Remove Interface](#remove-interface)
 
 # Environment
 
@@ -2000,3 +2010,275 @@ x-compute-request-id: req-d01b15ab-4be0-42ff-a19e-4b8fb680aaca
 Date: Wed, 24 Feb 2016 11:40:28 GMT
 Content-Length: 0
 ```
+
+## Networks
+
+### Add Network
+command:    
+```json   
+curl -si -H"X-Auth-Token:1:admin" -X POST -H "Content-type: application/json" -d '{"volume":{"display_name":"vol-001","display_description":"Another Volume.","size":"1","volume_type": "4aafe9fb-3e33-4ffd-adb0-3d95c76370ce","metadata": {"contents": "junk"},"availability_zone": "nova"}}' http://localhost:9999/v2/1/os-volumes
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-91c5b4f4-0f71-4e3c-9c64-4529f45b14fa
+Content-Type: application/json
+Date: Tue, 23 Feb 2016 10:59:59 GMT
+Content-Length: 395
+
+{
+  "volume" : {
+    "id" : "6c10c83b-bb5f-42d2-967b-ca3870cbef9c",
+    "status" : "PENDING",
+    "availabilityZone" : "nova",
+    "volumeType" : "disk",
+    "snapshotId" : null,
+    "attachments" : [ ],
+    "metadata" : {
+      "contents" : "junk"
+    },
+    "createdAt" : "2016-02-23T10:53:04Z",
+    "size" : 1,
+    "displayName" : "vol-001",
+    "displayDescription" : "Another Volume."
+  }
+}
+```
+
+### List Networks
+command:    
+```json
+ curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/os-networks
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-9fecff0a-2174-4f27-b57f-60aa8f73d021
+Content-Type: application/json
+Date: Thu, 25 Feb 2016 03:45:23 GMT
+Content-Length: 1378
+
+{
+  "networks" : [ {
+    "id" : "ce31c600-7f4c-45f7-8e3b-1b237e52eaa4",
+    "bridge" : null,
+    "deleted" : null,
+    "vlan" : null,
+    "broadcast" : null,
+    "netmask" : null,
+    "injected" : null,
+    "host" : null,
+    "cidr" : "0.0.0.0/0",
+    "gateway" : null,
+    "dns1" : null,
+    "dns2" : null,
+    "label" : "floating",
+    "priority" : null
+  }, {
+    "id" : "d970d95a-58fb-497a-820c-ee71d4e90da7",
+    "bridge" : null,
+    "deleted" : null,
+    "vlan" : null,
+    "broadcast" : null,
+    "netmask" : null,
+    "injected" : null,
+    "host" : null,
+    "cidr" : "0.0.0.0/0",
+    "gateway" : null,
+    "dns1" : null,
+    "dns2" : null,
+    "label" : "net2",
+    "priority" : null
+  }, {
+    "id" : "a4ba3da6-de73-48ca-a15d-818313eb47bb",
+    "bridge" : null,
+    "deleted" : null,
+    "vlan" : null,
+    "broadcast" : null,
+    "netmask" : null,
+    "injected" : null,
+    "host" : null,
+    "cidr" : "0.0.0.0/0",
+    "gateway" : null,
+    "dns1" : null,
+    "dns2" : null,
+    "label" : "fixed",
+    "priority" : null
+  }, {
+    "id" : "184f1455-f965-413b-bbb7-6d05d1a57cba",
+    "bridge" : null,
+    "deleted" : null,
+    "vlan" : null,
+    "broadcast" : null,
+    "netmask" : null,
+    "injected" : null,
+    "host" : null,
+    "cidr" : "0.0.0.0/0",
+    "gateway" : null,
+    "dns1" : null,
+    "dns2" : null,
+    "label" : "net1",
+    "priority" : null
+  } ]
+}
+```
+
+### Get Network
+command:    
+```json
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/os-networks/184f1455-f965-413b-bbb7-6d05d1a57cba
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-c44e080e-9b4e-46e7-b85a-5e449d76bcfa
+Content-Type: application/json
+Date: Thu, 25 Feb 2016 03:51:09 GMT
+Content-Length: 354
+
+{
+  "network" : {
+    "id" : "184f1455-f965-413b-bbb7-6d05d1a57cba",
+    "bridge" : null,
+    "deleted" : null,
+    "vlan" : null,
+    "broadcast" : null,
+    "netmask" : null,
+    "injected" : null,
+    "host" : null,
+    "cidr" : "0.0.0.0/0",
+    "gateway" : null,
+    "dns1" : null,
+    "dns2" : null,
+    "label" : "net1",
+    "priority" : null
+  }
+}
+```
+
+### Remove Network
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X DELETE -H "Content-type: application/json" http://localhost:9999/v2/1/os-volumes/6c10c83b-bb5f-42d2-967b-ca3870cbef9c
+```
+response:
+```json
+HTTP/1.1 202 Accepted
+Server: grizzly/2.3.8
+x-compute-request-id: req-e715bbb3-2bfa-460c-8ab5-84f0db3028c8
+Date: Tue, 23 Feb 2016 11:09:00 GMT
+Content-Length: 0
+```
+
+## Port Interfaces
+
+### Add Interface
+command:    
+```json   
+curl -si -H"X-Auth-Token:1:admin" -X POST -H "Content-type: application/json" -d '{"interfaceAttachment": {"net_id":"d970d95a-58fb-497a-820c-ee71d4e90da7"}}' http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/os-interface
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-b9405f62-38fe-4e0f-a3fc-81d87502cf11
+Content-Type: application/json
+Date: Fri, 26 Feb 2016 05:05:08 GMT
+Content-Length: 343
+
+{
+  "interfaceAttachment" : {
+    "port_state" : "AVAILABLE",
+    "fixed_ips" : [ {
+      "subnet_id" : "a5aeb5ab-5a39-40c3-b7be-c141f95a303e",
+      "ip_address" : "192.168.123.7"
+    } ],
+    "port_id" : "e3f90a20-3125-4fab-9fb0-d2f511a26902",
+    "net_id" : "d970d95a-58fb-497a-820c-ee71d4e90da7",
+    "mac_addr" : "fa:16:3e:ce:9d:16"
+  }
+}
+```
+
+### List Interfaces
+command:    
+```json
+ curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/os-interface/
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-54afe197-4670-4d68-bfca-105ff907714d
+Content-Type: application/json
+Date: Fri, 26 Feb 2016 05:03:30 GMT
+Content-Length: 666
+
+{
+  "interfaceAttachments" : [ {
+    "port_state" : "AVAILABLE",
+    "fixed_ips" : [ {
+      "subnet_id" : "a6b43d24-8d83-4236-8242-66e83fceabe4",
+      "ip_address" : "192.168.126.172"
+    } ],
+    "port_id" : "482abaee-536a-421a-be50-f8b006113c72",
+    "net_id" : "ce31c600-7f4c-45f7-8e3b-1b237e52eaa4",
+    "mac_addr" : "fa:16:3e:3e:6d:e4"
+  }, {
+    "port_state" : "AVAILABLE",
+    "fixed_ips" : [ {
+      "subnet_id" : "99475cad-433a-4c54-b17e-dcadfd16be84",
+      "ip_address" : "192.168.123.66"
+    } ],
+    "port_id" : "f7b77f8a-9eca-4527-a4e3-931cfa0d6af4",
+    "net_id" : "a4ba3da6-de73-48ca-a15d-818313eb47bb",
+    "mac_addr" : "fa:16:3e:53:be:f7"
+  } ]
+}
+```
+
+### Get Interface
+command:    
+```json
+curl -si -H"X-Auth-Token:1:admin" -X GET -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/os-interface/482abaee-536a-421a-be50-f8b006113c72
+```
+response:
+```json
+HTTP/1.1 200 OK
+Server: grizzly/2.3.8
+x-compute-request-id: req-1589dd75-e8f8-495c-8e7d-4b992beb74ee
+Content-Type: application/json
+Date: Fri, 26 Feb 2016 05:04:34 GMT
+Content-Length: 345
+
+{
+  "interfaceAttachment" : {
+    "port_state" : "AVAILABLE",
+    "fixed_ips" : [ {
+      "subnet_id" : "a6b43d24-8d83-4236-8242-66e83fceabe4",
+      "ip_address" : "192.168.126.172"
+    } ],
+    "port_id" : "482abaee-536a-421a-be50-f8b006113c72",
+    "net_id" : "ce31c600-7f4c-45f7-8e3b-1b237e52eaa4",
+    "mac_addr" : "fa:16:3e:3e:6d:e4"
+  }
+}
+```
+
+### Remove Interface
+command:    
+```json    
+curl -si -H"X-Auth-Token:1:admin" -X DELETE -H "Content-type: application/json" http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64/os-interface/e3f90a20-3125-4fab-9fb0-d2f511a26902
+```
+response:
+```json
+HTTP/1.1 202 Accepted
+Server: grizzly/2.3.8
+x-compute-request-id: req-fa4807a0-c373-418d-9ffd-e7aa80e4d0cb
+Date: Fri, 26 Feb 2016 05:05:58 GMT
+Content-Length: 0
+```
+

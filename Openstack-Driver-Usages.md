@@ -10,7 +10,7 @@
         - [List Servers](#list-servers)
         - [List Servers Detail](#list-servers-detail)
         - [Get Server](#get-server)
-        - [Update Server(not implemented yet)](#update-server)
+        - [Update Server](#update-server)
         - [Remove Server](#remove-server)
     - [Server Actions](#server-actions)
         - [Start Server](#start-server)
@@ -423,19 +423,69 @@ Content-Length: 1560
 ### Update Server
 command:    
 ```json    
-curl -si -H "X-Auth-Token:1:admin" -X PUT -d '{"server":{"name":"demo2","flavorRef":"1664db0d-c5e1-4480-be72-6b24d5280f3e","metadata":{"My Server Name":"demo"}}}' -H "Conten-type: application/json" http://localhost:9999/v2/1/servers/aeb5c8ed-3398-4349-9f7a-a7fd02f4d868
+curl -si -H"X-Auth-Token:1:admin" -X PUT -H "Content-type: application/json"  -d '{"server" :{"name" : "new-test-server-1"}}'  http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64
 ```
 response:
 ```json
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 200 OK
 Server: grizzly/2.3.8
-x-compute-request-id: req-e9d09f11-300a-44ab-b02d-5bab82a20d7a
+x-compute-request-id: req-7ed4f3ad-2861-43e1-91df-a995e2fadc14
 Content-Type: application/json
-Date: Mon, 15 Feb 2016 03:30:48 GMT
-Connection: close
-Content-Length: 43
+Date: Fri, 26 Feb 2016 09:42:12 GMT
+Content-Length: 1460
 
-update instance command not implemented yet
+{
+  "server" : {
+    "id" : "94ca9931-8517-4eb7-9ce2-5ad777ec9d64",
+    "name" : "new-test-server-1",
+    "addresses" : {
+      "addresses" : {
+        "private" : [ {
+          "version" : 4,
+          "addr" : "192.168.126.172"
+        }, {
+          "version" : 4,
+          "addr" : "192.168.123.66"
+        } ]
+      }
+    },
+    "links" : [ {
+      "rel" : "self",
+      "href" : "http://localhost:9999/v2/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64"
+    }, {
+      "rel" : "bookmark",
+      "href" : "http://localhost:9999/1/servers/94ca9931-8517-4eb7-9ce2-5ad777ec9d64"
+    } ],
+    "image" : {
+      "id" : "b1222a92-3bb1-4065-a9ca-cd11caef568f",
+      "links" : [ {
+        "rel" : "bookmark",
+        "href" : "http://localhost:9999/1/images/b1222a92-3bb1-4065-a9ca-cd11caef568f"
+      } ]
+    },
+    "flavor" : {
+      "id" : "1664db0d-c5e1-4480-be72-6b24d5280f3e",
+      "links" : [ {
+        "rel" : "bookmark",
+        "href" : "http://localhost:9999/1/flavors/1664db0d-c5e1-4480-be72-6b24d5280f3e"
+      } ]
+    },
+    "accessIPv4" : "192.168.126.172",
+    "accessIPv6" : "",
+    "status" : "ACTIVE",
+    "progress" : 0,
+    "fault" : null,
+    "hostId" : "",
+    "updated" : "2016-02-26T17:42:12Z",
+    "created" : "2016-01-22T08:49:01Z",
+    "metadata" : {
+      "host" : "9df08b69043efd9f65a52b7302a4a640e4187700bc9aeb056df76f5d"
+    },
+    "uuid" : null,
+    "adminPass" : null,
+    "tenant_id" : "7fb44a8ffc6e419497d94b8b2c13fee5"
+  }
+}
 ```
 
 ### Remove Server
